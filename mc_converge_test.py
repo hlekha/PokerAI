@@ -128,3 +128,18 @@ df.to_csv("monte_carlo_results.csv", index=False)
 print(df)
 
 
+for name, group in df.groupby("hand"):
+
+    plt.figure(figsize=(9, 5))
+
+    plt.errorbar(group["N"], group["mean_estimate"], yerr=group["empirical_std"], marker="o", capsize=4, label="Monte Carlo Estimate ± 1 SD")
+
+    plt.axhline(group["true_probability"].iloc[0], linestyle="--", label="Exact Probability")
+
+    plt.xscale("log")
+    plt.xlabel("Number of Simulations")
+    plt.ylabel("Win Probability")
+    plt.title(f"Monte Carlo Convergence: {name}")
+    plt.legend()
+    plt.grid(alpha=0.3)
+    plt.show()
