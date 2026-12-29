@@ -8,6 +8,10 @@ import numpy as np
 import pandas as pd
 import random
 import time
+import matplotlib.pyplot as plt
+from scipy.stats import linregress
+
+
 
 from treys import Card, Deck, Evaluator
 from itertools import combinations
@@ -127,7 +131,6 @@ df.to_csv("monte_carlo_results.csv", index=False)
 
 print(df)
 
-
 for name, group in df.groupby("hand"):
 
     plt.figure(figsize=(9, 5))
@@ -143,3 +146,45 @@ for name, group in df.groupby("hand"):
     plt.legend()
     plt.grid(alpha=0.3)
     plt.show()
+
+for name, group in df.groupby("hand"):
+
+    plt.figure(figsize=(9, 5))
+
+    plt.loglog(group["N"], group["rmse"], marker="o", label="Empirical RMSE")
+
+    plt.loglog(group["N"], group["theoretical_std"], linestyle="--", label="Theoretical RMSE")
+
+    plt.xlabel("Number of Simulations")
+    plt.ylabel("RMSE")
+    plt.title(f"Monte Carlo Error Decay: {name}")
+    plt.legend()
+    plt.grid(alpha=0.3)
+    plt.show()
+
+
+# In[11]:
+
+
+for name, group in df.groupby("hand"):
+
+    plt.figure(figsize=(9, 5))
+
+    plt.plot(group["N"], group["error_probability"], marker="o", label="Empirical Error Probability")
+
+    plt.plot(group["N"], group["chebyshev_bound"], linestyle="--", label="Chebyshev Upper Bound")
+
+    plt.xscale("log")
+    plt.xlabel("Number of Simulations")
+    plt.ylabel("Probability")
+    plt.title(f"Chebyshev's Inequality: {name}")
+    plt.legend()
+    plt.grid(alpha=0.3)
+    plt.show()
+
+
+# In[ ]:
+
+
+
+
