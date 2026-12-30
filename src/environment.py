@@ -431,20 +431,36 @@ class Poker(gym.Env):
         return reward*scale
 
 
-    def get_reward(self, hero_action, showdown=None):
-        if showdown == True:
-            result = self.showdown()
-        else:
-            result = None
-
-        if result == "win" or self.opp_action == 0 or self.opp_action == None:
-            reward = (self.hero_stack + self.pot) - self.stack
-        elif result == "loss" or hero_action == 0:
-            reward = self.hero_stack - self.stack
-        else:
-            reward = 0
-
-        return reward, result
+    def get_reward(self, hero_action, showdown=False):
+
+        if showdown:
+            result = self.showdown()
+
+            if result == "win":
+                payout = self.pot
+
+            elif result == "loss":
+                payout = 0.0
+
+            else:
+                result = "tie"
+                payout = self.pot / 2
+
+        elif hero_action == 0:
+            result = "loss"
+            payout = 0.0
+
+        elif self.opp_action == 0:
+            result = "win"
+            payout = self.pot
+
+        else:
+            raise RuntimeError("Invalid terminal state")
+
+        final_stack = self.hero_stack + payout
+        profit = final_stack - self.stack
+
+        return profit, result
 
 
     def action_mask(self):
