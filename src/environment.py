@@ -8,7 +8,7 @@ from mc_equity_calc import simulate_preflop, simulate_preturn, simulate_preriver
 
 import gymnasium as gym
 from gymnasium import spaces
-
+from treys import Deck, Card
 import numpy as np
 import random
 
@@ -82,7 +82,7 @@ class Poker(gym.Env):
 
     def _get_obs(self):
 
-        call_amount = self.opp_contribution - self.hero_contribution
+        call_amount = max(0,0, self.opp_contribution - self.hero_contribution)
 
         if (call_amount + self.pot) == 0:
             pot_odds = 0
@@ -99,7 +99,7 @@ class Poker(gym.Env):
             self.button,
             pot_odds, # pot odds (doesn't inlcude opponent last bet as it is already accounted for in the pot)
             opp_agg, 
-            self.street / 3,
+            min(self.street, 3) / 3,
             self.opp_action,
             self.betting_ongoing
         ], dtype = np.float32)
