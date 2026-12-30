@@ -11,10 +11,12 @@ import torch.optim as optim
 import random
 import math
 import numpy as np
+import matplotlib
 import matplotlib.pyplot as plt
 
 from collections import namedtuple, deque
 from itertools import count
+from src.environment import Poker
 
 class PokerDQN(nn.Module):
 
